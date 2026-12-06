@@ -1,0 +1,43 @@
+# =========================
+# Python (Backend)
+# =========================
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# =========================
+# Environment & Secrets
+# =========================
+.env
+.env.local
+*.env
+.env.*
+
+# =========================
+# Node.js & Next.js (Frontend)
+# =========================
+node_modules/
+.next/
+out/
+build/
+dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =========================
+# Mac OS & VS Code
+# =========================
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# =========================
+# Database & Docker
+# =========================
+pgdata/
+*.sqlite3
