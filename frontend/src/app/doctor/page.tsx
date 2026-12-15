@@ -42,7 +42,12 @@ export default function DoctorDashboard() {
         doctor_notes: `Doctor performed ${action} action.`,
       });
       toast.success(`Triage marked as ${action}!`);
-      handleSearch(); // Refresh data
+      
+      // Status ko turant update karo (Page refresh ki zaroorat nahi)
+      setPatientData(prev => prev.map(t => 
+        t.id === triageId ? { ...t, review_status: action === 'approve' ? 'approved' : action } : t
+      ));
+
     } catch (err: any) {
       toast.error("Review failed");
     }
@@ -100,7 +105,7 @@ export default function DoctorDashboard() {
                 placeholder="Enter Patient Health ID (e.g. 0723d76b...)"
                 value={healthId}
                 onChange={(e) => setHealthId(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"
+                className="w-full pl-12 pr-4 py-3 bg-white text-gray-900 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"
               />
             </div>
             <button 
@@ -148,7 +153,7 @@ export default function DoctorDashboard() {
                           }`}>
                             {triage.triage_level.toUpperCase()}
                           </span>
-                          <h4 className="text-xl font-bold mt-2">{triage.symptoms}</h4>
+                          <h4 className="text-xl font-bold mt-2 text-gray-900">{triage.symptoms}</h4>
                           <p className="text-gray-500 text-sm mt-1">Date: {new Date(triage.created_at).toLocaleString()}</p>
                         </div>
                         <div className="text-right">

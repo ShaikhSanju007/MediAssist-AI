@@ -182,23 +182,21 @@ def review_triage(
         reviewed_at=triage.reviewed_at,
     )
 
-@router.get("/patient/{patient_id}/triages")
+
+@router.get("/patient/{health_id}/triages")
 def get_patient_triages_doctor(
-    patient_id: str,
+    health_id: str,
     db: Session = Depends(get_db),
     doctor: User = Depends(require_doctor),
 ):
-    """Doctor kisi bhi patient ki triage history dekh sakta hai."""
+    """Doctor 6-digit Health ID se patient ki triage history dekh sakta hai."""
 
-    # Check karo patient exist karta hai ya nahi
-    patient = db.query(User).filter(User.id == patient_id, User.role == "patient").first()
+    patient = db.query(User).filter(User.health_id == health_id, User.role == "patient").first()
     if not patient:
-        raise HTTPException(status_code=404, detail="patient not found")
+        raise HTTPException(status_code=404, detail="Patient not found")
 
-    result = db.query(TriageResult).filter(TriageResult.patient_id == patient_id).order_by(TriageResult.created_at.desc()).all()
+    results = db.query(TriageResult).filter(TriageResult.patient_id == patient.id).order_by(TriageResult.created_at.desc()).all()
 
-    # Response format karo
-    
     return [
         TriageResultOut(
             id=r.id,
@@ -213,12 +211,9 @@ def get_patient_triages_doctor(
             created_at=r.created_at,
             review_status=r.review_status,
             doctor_notes=r.doctor_notes,
-            doctor_final_report=json.load(r.doctor_final_report) if r.doctor_final_report else None,
-
+            doctor_final_report=json.loads(r.doctor_final_report) if r.doctor_final_report else None,
             reviewed_by=r.reviewed_by,
             reviewed_at=r.reviewed_at,
-
-
         )
-        for r in result
+        for r in results
     ]

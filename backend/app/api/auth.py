@@ -1,3 +1,4 @@
+import random
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
@@ -19,12 +20,16 @@ def register(data: RegisterInput, db: Session = Depends(get_db)):
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Email already registerd",
         )
+    
+    # 👇 YAHAN YE LINE ADD KARO (user = User(...) ke theek pehle)
+    health_id = str(random.randint(100000, 999999)) if data.role == "patient" else None
 
     user = User(
         email=data.email,
         password_hash = hash_password(data.password),
         full_name = data.full_name,
         role = data.role,
+        health_id=health_id,
     )
     db.add(user)
     db.commit()

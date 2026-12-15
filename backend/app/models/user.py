@@ -18,3 +18,7 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime, default=datetime.utcnow
     )
+    # 👇 Ye naya add karo
+    health_id: Mapped[str | None] = mapped_column(
+        String(6), unique=True, index=True, nullable=True
+    )
