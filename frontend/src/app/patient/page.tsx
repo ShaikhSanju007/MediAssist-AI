@@ -71,6 +71,14 @@ export default function PatientDashboard() {
     toast.success("Health ID Copied!");
   };
 
+  const handleCheckSymptoms = () => {
+    const el = document.querySelector("textarea");
+    if (el) {
+      el.focus();
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#e8f1f8] flex font-sans text-gray-800">
       <Toaster position="top-center" />
@@ -178,7 +186,10 @@ export default function PatientDashboard() {
             </div>
             <p className="text-2xl font-extrabold text-gray-800">15 Apr 2025</p>
             <p className="text-sky-700 font-bold">10:30 AM</p>
-            <button className="mt-4 text-sm text-sky-700 font-bold flex items-center gap-1 hover:underline">
+            <button 
+              onClick={() => router.push("/patient/appointments")}
+              className="mt-4 text-sm text-sky-700 font-bold flex items-center gap-1 hover:underline cursor-pointer"
+            >
               View Details <ChevronRight className="w-4 h-4"/>
             </button>
           </div>
@@ -187,19 +198,31 @@ export default function PatientDashboard() {
         {/* Quick Actions */}
         <h3 className="text-xl font-extrabold text-gray-800 mb-4">Quick Actions</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          <button className="bg-sky-100 hover:bg-sky-200 p-6 rounded-2xl flex flex-col items-center justify-center gap-3 transition border border-sky-300 shadow-sm">
+          <button 
+            onClick={handleCheckSymptoms}
+            className="bg-sky-100 hover:bg-sky-200 p-6 rounded-2xl flex flex-col items-center justify-center gap-3 transition border border-sky-300 shadow-sm cursor-pointer"
+          >
             <Stethoscope className="w-8 h-8 text-sky-800" />
             <span className="font-bold text-sky-900 text-sm">Check Symptoms with AI</span>
           </button>
-          <button className="bg-teal-100 hover:bg-teal-200 p-6 rounded-2xl flex flex-col items-center justify-center gap-3 transition border border-teal-300 shadow-sm">
+          <button 
+            onClick={() => router.push("/patient/health")}
+            className="bg-teal-100 hover:bg-teal-200 p-6 rounded-2xl flex flex-col items-center justify-center gap-3 transition border border-teal-300 shadow-sm cursor-pointer"
+          >
             <Activity className="w-8 h-8 text-teal-800" />
             <span className="font-bold text-teal-900 text-sm">View Medical History</span>
           </button>
-          <button className="bg-indigo-100 hover:bg-indigo-200 p-6 rounded-2xl flex flex-col items-center justify-center gap-3 transition border border-indigo-300 shadow-sm">
+          <button 
+            onClick={() => router.push("/patient/reports")}
+            className="bg-indigo-100 hover:bg-indigo-200 p-6 rounded-2xl flex flex-col items-center justify-center gap-3 transition border border-indigo-300 shadow-sm cursor-pointer"
+          >
             <Upload className="w-8 h-8 text-indigo-800" />
             <span className="font-bold text-indigo-900 text-sm">Upload Reports</span>
           </button>
-          <button className="bg-blue-100 hover:bg-blue-200 p-6 rounded-2xl flex flex-col items-center justify-center gap-3 transition border border-blue-300 shadow-sm">
+          <button 
+            onClick={() => router.push("/patient/appointments")}
+            className="bg-blue-100 hover:bg-blue-200 p-6 rounded-2xl flex flex-col items-center justify-center gap-3 transition border border-blue-300 shadow-sm cursor-pointer"
+          >
             <Calendar className="w-8 h-8 text-blue-800" />
             <span className="font-bold text-blue-900 text-sm">Book Appointment</span>
           </button>
