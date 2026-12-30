@@ -75,13 +75,11 @@ export default function PatientDashboard() {
     <div className="min-h-screen bg-[#e8f1f8] flex font-sans text-gray-800">
       <Toaster position="top-center" />
       
-      {/* Left Sidebar - Premium Dark Navy with Glow */}
+      {/* Left Sidebar */}
       <div className="w-64 bg-gradient-to-b from-[#081221] via-[#0a192f] to-[#040a14] text-white flex flex-col min-h-screen shadow-2xl shadow-black/50 z-20 border-r border-sky-900/30 relative overflow-hidden">
-        
-        {/* Sidebar Glow Effect */}
         <div className="absolute top-0 left-0 w-full h-32 bg-sky-500/10 blur-3xl rounded-full"></div>
         
-        {/* Logo Section */}
+        {/* Logo */}
         <div className="p-6 flex items-center gap-3 border-b border-sky-500/20 relative z-10">
           <div className="bg-gradient-to-br from-sky-400 to-blue-600 p-2 rounded-xl shadow-lg shadow-sky-500/30">
             <HeartPulse className="text-white w-6 h-6" />
@@ -94,19 +92,31 @@ export default function PatientDashboard() {
         
         {/* Navigation */}
         <div className="flex-1 py-6 px-4 space-y-3 relative z-10">
-          <button className="w-full flex items-center gap-3 bg-gradient-to-r from-sky-500 to-blue-600 text-white px-4 py-3 rounded-xl font-bold shadow-lg shadow-sky-500/30 border border-sky-400/30 transform hover:scale-[1.02] transition-all">
+          <button 
+            onClick={() => router.push("/patient")}
+            className="w-full flex items-center gap-3 bg-gradient-to-r from-sky-500 to-blue-600 text-white px-4 py-3 rounded-xl font-bold shadow-lg shadow-sky-500/30 border border-sky-400/30 transform hover:scale-[1.02] transition-all"
+          >
             <Activity className="w-5 h-5" /> Dashboard
           </button>
           
-          <button className="w-full flex items-center gap-3 text-sky-100/70 hover:text-white hover:bg-white/5 px-4 py-3 rounded-xl font-medium transition-all border border-transparent hover:border-sky-500/20">
+          <button 
+            onClick={() => router.push("/patient/health")}
+            className="w-full flex items-center gap-3 text-sky-100/70 hover:text-white hover:bg-white/5 px-4 py-3 rounded-xl font-medium transition-all border border-transparent hover:border-sky-500/20"
+          >
             <Stethoscope className="w-5 h-5" /> My Health
           </button>
           
-          <button className="w-full flex items-center gap-3 text-sky-100/70 hover:text-white hover:bg-white/5 px-4 py-3 rounded-xl font-medium transition-all border border-transparent hover:border-sky-500/20">
+          <button 
+            onClick={() => router.push("/patient/reports")}
+            className="w-full flex items-center gap-3 text-sky-100/70 hover:text-white hover:bg-white/5 px-4 py-3 rounded-xl font-medium transition-all border border-transparent hover:border-sky-500/20"
+          >
             <FileText className="w-5 h-5" /> Reports
           </button>
           
-          <button className="w-full flex items-center gap-3 text-sky-100/70 hover:text-white hover:bg-white/5 px-4 py-3 rounded-xl font-medium transition-all border border-transparent hover:border-sky-500/20">
+          <button 
+            onClick={() => router.push("/patient/appointments")}
+            className="w-full flex items-center gap-3 text-sky-100/70 hover:text-white hover:bg-white/5 px-4 py-3 rounded-xl font-medium transition-all border border-transparent hover:border-sky-500/20"
+          >
             <Calendar className="w-5 h-5" /> Appointments
           </button>
         </div>
@@ -119,9 +129,9 @@ export default function PatientDashboard() {
         </div>
       </div>
 
-      {/* Main Content - Enhanced Deep Colors */}
+      {/* Main Content */}
       <div className="flex-1 p-8 overflow-y-auto">
-        {/* Welcome Banner - Deep Teal/Cyan Gradient */}
+        {/* Welcome Banner */}
         <div className="bg-gradient-to-r from-teal-800 via-cyan-800 to-sky-900 rounded-3xl p-8 text-white flex justify-between items-center mb-8 shadow-xl shadow-cyan-900/20 relative overflow-hidden">
           <div className="z-10">
             <h2 className="text-3xl font-extrabold mb-2 tracking-tight">Welcome back, {userName}! 👋</h2>
@@ -132,7 +142,7 @@ export default function PatientDashboard() {
 
         {/* Top 3 Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          {/* Health ID Card - Deep Teal Gradient */}
+          {/* Health ID Card */}
           <div className="bg-gradient-to-br from-teal-600 via-emerald-700 to-teal-900 p-6 rounded-3xl text-white shadow-lg shadow-teal-900/30 relative border border-teal-500/30">
             <div className="flex items-center gap-3 mb-4">
               <ShieldCheck className="w-6 h-6 text-teal-200" />
@@ -174,7 +184,7 @@ export default function PatientDashboard() {
           </div>
         </div>
 
-        {/* Quick Actions - Enhanced Backgrounds */}
+        {/* Quick Actions */}
         <h3 className="text-xl font-extrabold text-gray-800 mb-4">Quick Actions</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
           <button className="bg-sky-100 hover:bg-sky-200 p-6 rounded-2xl flex flex-col items-center justify-center gap-3 transition border border-sky-300 shadow-sm">
@@ -195,7 +205,7 @@ export default function PatientDashboard() {
           </button>
         </div>
 
-        {/* Bottom Section (Symptom & History) */}
+        {/* Bottom Section */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-1 bg-white p-6 rounded-3xl shadow-md border border-blue-50">
             <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
